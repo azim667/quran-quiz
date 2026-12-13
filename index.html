@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b2b">
+  <meta name="description" content="আল-কুরআন ও ইসলামিক কুইজ — কুরআন, হাদিস, কিবলা ও নামাজের সময়">
+  <title>আল-কুরআন ও ইসলামিক কুইজ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="moon">☾</div>
+    <div class="lantern">۞</div>
+    <div class="hero-inner">
+      <div class="brand-mark">﷽</div>
+      <h1>কুরআন ও হাদিস</h1>
+      <h2>ইসলামিক কুইজ</h2>
+      <p class="tagline">জ্ঞান অর্জন • আমল • সুন্দর জীবন</p>
+      <div class="creator">এমডি আজিমুল ইসলাম</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="view active">
+      <div class="welcome">
+        <h3>আসসালামু আলাইকুম</h3>
+        <p>আপনার ইসলামিক জ্ঞানচর্চার সঙ্গী</p>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-card" data-view="quran"><span>📖</span><b>পবিত্র কুরআন</b><small>৩০ পারা • ১১৪ সূরা</small></button>
+        <button class="menu-card" data-view="hadith"><span>📚</span><b>কুরআন ও হাদিস</b><small>নির্ভরযোগ্য জ্ঞান</small></button>
+        <button class="menu-card" data-view="quiz"><span>❔</span><b>ইসলামিক কুইজ</b><small>প্রশ্ন ও চারটি অপশন</small></button>
+        <button class="menu-card" data-view="qibla"><span>🧭</span><b>কিবলা কম্পাস</b><small>কাবার দিক নির্ণয়</small></button>
+        <button class="menu-card" data-view="prayer"><span>🕌</span><b>নামাজের সময়</b><small>সময় সংরক্ষণ ও দেখা</small></button>
+        <button class="menu-card" data-view="duas"><span>🤲</span><b>দৈনিক দোয়া</b><small>দোয়া ও স্মরণ</small></button>
+      </div>
+      <p class="notice">প্রাথমিক সংস্করণ: কুরআনের পূর্ণ আরবি পাঠ, অনুবাদ, তিলাওয়াত ও যাচাইকৃত হাদিস যুক্ত করার কাজ পরবর্তী ধাপে হবে।</p>
+    </section>
+
+    <section id="quran" class="view">
+      <button class="back" data-view="home">← হোমে ফিরুন</button>
+      <h3>পবিত্র কুরআন শরীফ</h3>
+      <p>৩০ পারা ও ১১৪টি সূরার জন্য পাঠক বিভাগ। নির্ভুল আরবি পাঠ ও অনুবাদের যাচাইকৃত ডেটা যুক্ত না হওয়া পর্যন্ত এখানে নমুনা তালিকা দেখানো হচ্ছে।</p>
+      <div id="juz-list" class="list-grid"></div>
+    </section>
+
+    <section id="hadith" class="view">
+      <button class="back" data-view="home">← হোমে ফিরুন</button>
+      <h3>কুরআন ও হাদিস</h3>
+      <div class="info-card">
+        <h4>বিশ্বস্ত উৎস থেকে ইসলামিক জ্ঞান</h4>
+        <p>এই বিভাগে কুরআনের বিষয়ভিত্তিক শিক্ষা এবং সহিহ হাদিসের আরবি, বাংলা অর্থ, গ্রন্থ ও হাদিস নম্বর দেখানো হবে। যাচাই ছাড়া কোনো হাদিস প্রকাশ করা হবে না।</p>
+      </div>
+    </section>
+
+    <section id="quiz" class="view">
+      <button class="back" data-view="home">← হোমে ফিরুন</button>
+      <h3>ইসলামিক কুইজ</h3>
+      <div class="quiz-card">
+        <div class="quiz-top"><span>দৈনিক কুইজ</span><span id="quiz-count">প্রশ্ন ১</span></div>
+        <h4 id="question">পবিত্র কুরআনে মোট কতটি সূরা রয়েছে?</h4>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" class="feedback" aria-live="polite">একটি উত্তর নির্বাচন করুন।</p>
+        <button id="next-question" class="primary" disabled>পরের প্রশ্ন</button>
+      </div>
+      <p class="notice">কুইজের প্রশ্ন ও উত্তর প্রকাশের আগে নির্ভরযোগ্য ইসলামিক সূত্রে যাচাই করা হবে।</p>
+    </section>
+
+    <section id="qibla" class="view">
+      <button class="back" data-view="home">← হোমে ফিরুন</button>
+      <h3>কিবলা দিক নির্ণয়</h3>
+      <div class="compass-wrap"><div class="compass"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><div id="needle" class="needle">▲</div><div class="kaaba">🕋</div></div></div>
+      <p id="qibla-status">কিবলার দিক জানতে লোকেশন অনুমতি দিন।</p>
+      <button id="locate" class="primary">আমার লোকেশন ব্যবহার করুন</button>
+      <p class="notice">কম্পাসের নির্ভুলতার জন্য ফোনের কম্পাস সেন্সর ও ক্যালিব্রেশন প্রয়োজন।</p>
+    </section>
+
+    <section id="prayer" class="view">
+      <button class="back" data-view="home">← হোমে ফিরুন</button>
+      <h3>নামাজের সময়সূচি</h3>
+      <p>ইন্টারনেট না থাকলেও আপনার সংরক্ষিত সময়গুলো দেখা যাবে। প্রথমে নির্ভরযোগ্য সময়সূচি থেকে সময় লিখে সংরক্ষণ করুন।</p>
+      <div class="prayer-form">
+        <label>ফজর <input type="time" id="fajr"></label>
+        <label>যোহর <input type="time" id="dhuhr"></label>
+        <label>আসর <input type="time" id="asr"></label>
+        <label>মাগরিব <input type="time" id="maghrib"></label>
+        <label>এশা <input type="time" id="isha"></label>
+        <button id="save-prayers" class="primary">সময় ফোনে সংরক্ষণ করুন</button>
+      </div>
+      <p id="prayer-status" class="feedback" aria-live="polite"></p>
+      <p class="notice">এই ওয়েব প্রোটোটাইপে আজান অডিও/ব্যাকগ্রাউন্ড অ্যালার্ম চালু নেই। নির্ভরযোগ্য অফলাইন আজানের জন্য Android APK-তে native alarm ও notification service যোগ করতে হবে।</p>
+    </section>
+
+    <section id="duas" class="view">
+      <button class="back" data-view="home">← হোমে ফিরুন</button>
+      <h3>দৈনিক দোয়া</h3>
+      <div class="info-card"><h4>দোয়া বিভাগ</h4><p>সকাল-সন্ধ্যার যিকির, ঘুমের দোয়া, খাবারের দোয়া এবং দৈনন্দিন মাসনুন দোয়া—আরবি, বাংলা উচ্চারণ, অর্থ ও সূত্রসহ যুক্ত করা হবে।</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-view="home">⌂<small>হোম</small></button>
+    <button data-view="quran">۞<small>কুরআন</small></button>
+    <button data-view="quiz">؟<small>কুইজ</small></button>
+    <button data-view="prayer">◷<small>নামাজ</small></button>
+  </nav>
+  <footer>আল্লাহর পথে, জ্ঞানের পথে <span>• এমডি আজিমুল ইসলাম</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
